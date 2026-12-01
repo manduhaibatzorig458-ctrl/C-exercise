@@ -1,48 +1,48 @@
-#include <stdio.h> 
+#include <stdio.h>  
 
-int main() {
+int main() {  
 
-    FILE *input, *even, *odd;  // 3 файл зарлаж байна
-    int num;                   // Унших бүхэл тоог хадгалах хувьсагч
+    FILE *input, *even, *odd;  // Оролтын болон гаралтын 3 файлын pointer зарлана
+    int num;                   // Файлаас уншсан бүхэл тоог хадгалах хувьсагч
 
-    input = fopen("input.txt", "r");
+    input = fopen("input.txt", "r");  // input.txt файлыг унших горимоор нээнэ
 
-    // Файл нээгдсэн эсэхийг шалгах
-    if (input == NULL) {
-        printf("input.txt file oldsongui!\n");
-        return 1;  // Програмыг зогсоох
+    // Файл амжилттай нээгдсэн эсэхийг шалгана
+    if (input == NULL) {  // Хэрэв файл нээгдээгүй бол
+        printf("input.txt file oldsongui!\n");  // Алдааны мэдээлэл хэвлэнэ
+        return 1;  // Програмыг алдаатайгаар зогсооно
     }
 
-    even = fopen("even.txt", "w");
-    odd = fopen("odd.txt", "w");
+    even = fopen("even.txt", "w");  // even.txt файлыг бичих горимоор нээнэ
+    odd = fopen("odd.txt", "w");    // odd.txt файлыг бичих горимоор нээнэ
 
-    if (even == NULL || odd == NULL) {
-        printf("File neeh aldaa!\n");
-        fclose(input);
-        return 1;
+    // Гаралтын файлууд амжилттай нээгдсэн эсэхийг шалгана
+    if (even == NULL || odd == NULL) {  // Хэрэв хоёр файлын аль нэг нь нээгдээгүй бол
+        printf("File neeh aldaa!\n");  // Алдааны мэдээлэл хэвлэнэ
+        fclose(input);  // input.txt файлыг хаана
+        return 1;  // Програмыг алдаатайгаар зогсооно
     }
 
-    // input.txt файлаас тоонуудыг нэг нэгээр унших
-    while (fscanf(input, "%d", &num) == 1) {
+    // input.txt файлаас бүх тоог нэг нэгээр нь уншина
+    while (fscanf(input, "%d", &num) == 1) {  // Нэг бүхэл тоо амжилттай уншигдах бүрд давтана
 
-        // Тоог 2-т хуваахад үлдэгдэл 0 бол тэгш
-        if (num % 2 == 0) {
-            fprintf(even, "%d ", num);
+        // Тоо 2-т хуваагдахад үлдэгдэл 0 эсэхийг шалгана
+        if (num % 2 == 0) {  // Хэрэв үлдэгдэл 0 бол тухайн тоо тэгш байна
+            fprintf(even, "%d ", num);  // Тэгш тоог even.txt файлд бичнэ
         }
 
-        // Үгүй бол сондгой
-        else {
-            fprintf(odd, "%d ", num);
+        // Дээрх нөхцөл биелээгүй тохиолдолд ажиллана
+        else {  // Тоо сондгой байна
+            fprintf(odd, "%d ", num);  // Сондгой тоог odd.txt файлд бичнэ
         }
     }
 
-    // Бүх файлыг хаах
-    fclose(input);
-    fclose(even);
-    fclose(odd);
+    // Ашигласан бүх файлыг хаана
+    fclose(input);  // Оролтын файлыг хаана
+    fclose(even);   // Тэгш тооны файлыг хаана
+    fclose(odd);    // Сондгой тооны файлыг хаана
 
-    printf("Amjilttai!\n");
+    printf("Amjilttai!\n");  // Програм амжилттай ажилласныг хэвлэнэ
 
-    return 0;  // Програм амжилттай дуусах
+    return 0;  // Програм амжилттай дуусна
 }
-
