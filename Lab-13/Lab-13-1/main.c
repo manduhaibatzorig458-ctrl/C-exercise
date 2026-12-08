@@ -4,10 +4,7 @@
 
 int main() {
 
-    // integers.dat файлаас тоонуудыг уншина
     FILE *fin = fopen("integers.dat", "rb");
-
-    // Олсон хамгийн их тоонуудыг max.txt файлд хадгална
     FILE *fout = fopen("max.txt", "w");
 
     // num - уншиж авсан тоо
@@ -15,7 +12,6 @@ int main() {
     // count - хэдэн тоо уншсаныг тоолно
     int num, max, count = 0;
 
-    // Файл нээгдсэн эсэхийг шалгана
     if (fin == NULL || fout == NULL) {
         printf("File neeh aldaa!\n");
 
