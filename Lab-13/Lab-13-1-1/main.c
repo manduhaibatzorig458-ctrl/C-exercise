@@ -1,21 +1,28 @@
-#include <stdio.h>
-#include <stdlib.h>
+#include <stdio.h>  // Оролт, гаралтын функцүүдийг ашиглана
+#include <stdlib.h> // system() функцийг ашиглана
 
 int main() {
+
+    // integers.dat нэртэй хоёртын файлыг бичих горимоор нээнэ
     FILE *fout = fopen("integers.dat", "wb");
 
-    int i;
+    int i; // Гараас оруулах бүхэл тоог хадгалах хувьсагч
 
-    scanf("%d", &i);
+    scanf("%d", &i); // Гараас эхний тоог авна
 
+    // Оруулсан тоо -1-тэй тэнцүү биш үед давталт ажиллана
     while (i != -1) {
+
+        // i хувьсагчийн утгыг 4 байтаар файлд бичнэ
         fwrite(&i, 4, 1, fout);
+
+        // Дараагийн тоог гараас авна
         scanf("%d", &i);
     }
 
-    fclose(fout);
+    fclose(fout); // Файлыг хаана
 
-    system("pause");
+    system("pause"); // Програмыг түр зогсооно (Windows-д)
 
-    return 0;
+    return 0; // Програмыг амжилттай дуусгана
 }
