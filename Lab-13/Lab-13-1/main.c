@@ -1,53 +1,52 @@
-#include <stdio.h>   // Файл унших, бичих болон гараас утга авах сан
-#include <stdlib.h>  // system() функцийг ашиглах сан
+#include <stdio.h>
+#include <stdlib.h>
 
 int main() {
+    FILE *fin = fopen("integers.dat", "rb");
+    FILE *fout = fopen("max.txt", "w");
 
-    FILE *fin, *fout;  // Оролтын болон гаралтын файлын заагч зарлана
-    int num;           // Файлаас унших тоог хадгална
-    int max;           // Бүлгийн хамгийн их тоог хадгална
-    int count = 0;     // Бүлэгт хэдэн тоо уншсаныг тоолно
+    int num, max, count = 0;
 
-    fin = fopen("integers.dat", "rb");  // integers.dat файлыг бинар унших горимоор нээнэ
-    fout = fopen("max.txt", "w");       // max.txt файлыг бичих горимоор нээнэ
-
-    // Файлууд амжилттай нээгдсэн эсэхийг шалгана
     if (fin == NULL || fout == NULL) {
         printf("File neeh aldaa!\n");
-        return 1;  // Алдаа гарвал програмыг зогсооно
+
+        if (fin != NULL) {
+            fclose(fin);
+        }
+
+        if (fout != NULL) {
+            fclose(fout);
+        }
+
+        return 1;
     }
 
-    // Файлаас 4 байт хэмжээтэй нэг нэг бүхэл тоо уншина
     while (fread(&num, sizeof(int), 1, fin) == 1) {
 
-        // Бүлгийн эхний тоо бол max-д анхны утгыг өгнө
         if (count == 0) {
             max = num;
         }
 
-        // Дараагийн тоо max-аас их эсэхийг шалгана
         if (num > max) {
-            max = num;  // Их байвал max утгыг шинэчилнэ
+            max = num;
         }
 
-        count++;  // Уншсан тооны тоог нэгээр нэмэгдүүлнэ
+        count++;
 
-        // 4 тоо уншигдсан бол бүлгийн хамгийн их тоог бичнэ
         if (count == 4) {
-            fprintf(fout, "%d ", max);  // Хамгийн их тоог max.txt файлд бичнэ
-            count = 0;  // Дараагийн 4 тооны бүлгийг эхлүүлнэ
+            fprintf(fout, "%d\n", max);
+            count = 0;
         }
     }
 
-    // Хамгийн сүүлд 4-өөс цөөн тоо үлдсэн эсэхийг шалгана
     if (count > 0) {
-        fprintf(fout, "%d ", max);  // Үлдсэн тоонуудын хамгийн ихийг бичнэ
+        fprintf(fout, "%d\n", max);
     }
 
-    fclose(fin);   // Оролтын файлыг хаана
-    fclose(fout);  // Гаралтын файлыг хаана
+    fclose(fin);
+    fclose(fout);
 
-    printf("Amjilttai!\n");  // Амжилттай ажилласныг хэвлэнэ
+    printf("Amjilttai!\n");
 
-    return 0;  // Програмыг амжилттай дуусгана
+    return 0;
 }
