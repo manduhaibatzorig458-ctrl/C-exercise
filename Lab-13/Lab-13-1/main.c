@@ -9,7 +9,6 @@ int main() {
     FILE *fin = fopen("integers.dat", "rb");
 
     // max.txt нэртэй файлыг бичих горимоор нээнэ.
-    // "w" гэдэг нь Write буюу файлд бичих гэсэн үг.
     FILE *fout = fopen("max.txt", "w");
 
     // num - файлаас уншиж авсан нэг тоог хадгална.
@@ -18,7 +17,6 @@ int main() {
     int num, max, count = 0;
 
     // Хоёр файлын аль нэг нь нээгдээгүй бол алдаа гаргана.
-    // NULL гэдэг нь файл нээгдээгүй гэсэн утгатай.
     if (fin == NULL || fout == NULL) {
         printf("File neeh aldaa!\n");
 
