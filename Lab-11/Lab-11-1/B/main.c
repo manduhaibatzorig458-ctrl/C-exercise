@@ -1,35 +1,26 @@
-/**
- * Өгөгдсөн хоёр хязгаарын хоорондох натурал тоонуудыг рекурс ашиглан хэвлэнэ
- */
-
-#include <stdio.h>                  // printf, scanf ашиглах сан
-
-/* Рекурс функцийн прототип (зарлалт) */
+#include <stdio.h>                  
 void printNaturalNumbers(int lowerLimit, int upperLimit);
 
 int main()
 {
-    int lowerLimit, upperLimit;     // доод ба дээд хязгаар
+    int lowerLimit, upperLimit;     
 
-    /* Хэрэглэгчээс доод ба дээд хязгаарыг уншина */
     printf("Enter lower limit: ");
-    scanf("%d", &lowerLimit);       // доод хязгаарыг уншина
+    scanf("%d", &lowerLimit);       
     printf("Enter upper limit: ");
-    scanf("%d", &upperLimit);       // дээд хязгаарыг уншина
+    scanf("%d", &upperLimit);       
 
     printf("All natural numbers between %d to %d are: ", lowerLimit, upperLimit);
-    printNaturalNumbers(lowerLimit, upperLimit);   // рекурс функцийг дуудна
+    printNaturalNumbers(lowerLimit, upperLimit);   
 
-    return 0;                       // програм амжилттай дууслаа
+    return 0;                       
 }
 
 void printNaturalNumbers(int lowerLimit, int upperLimit)
 {
-    if (lowerLimit > upperLimit)    // үндсэн нөхцөл: доод хязгаар дээдээсээ хэтэрвэл
-        return;                     // функцээс гарч рекурсийг зогсооно
+    if (lowerLimit > upperLimit)    
+        return;                     
 
-    printf("%d, ", lowerLimit);     // одоогийн тоог хэвлэнэ
-
-    // Доод хязгаарыг 1-ээр нэмж, функц өөрийгөө дахин дуудна
+    printf("%d, ", lowerLimit);    
     printNaturalNumbers(lowerLimit + 1, upperLimit);
 }
