@@ -10,17 +10,16 @@ int main()
     
     if(fPtr == NULL)
     {
-        printf("File-g neeh bolomjgui.\n"); /* Хэрэв файлыг нээх боломжгүй бол exit */
+        printf("File-g neeh bolomjgui.\n");
         printf("File aa shalgana uu.\n");
         exit(EXIT_FAILURE);
     }
-    
     printf("File amjilttai neeglee. Ugugdliig temdegteer ni unshij bna. \n\n");
     do
     {
-        ch = fgetc(fPtr); /* Файлаас нэг тэмдэг уншина */
-        putchar(ch); /* Уншсан тэмдэгтийг хэвлэнэ*/
-    } while(ch != EOF); /* энэ үйлдлийг сүүлчийн тэмдэгт EOF биш бол давтана */
+        ch = fgetc(fPtr); 
+        putchar(ch); 
+    } while(ch != EOF); 
     fclose(fPtr);
     return 0;
 }
