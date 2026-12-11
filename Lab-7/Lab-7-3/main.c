@@ -1,6 +1,5 @@
 #include <stdio.h>
 
-// Функц-1: А, В-ийн аль их нь
 int func1(int a, int b) {
     if (a > b) {
         return a;
@@ -9,7 +8,6 @@ int func1(int a, int b) {
     }
 }
 
-// Функц-2: 1-ээс N хүртэлх нийлбэр
 int func2(int n) {
     int sum = 0;
     int i;
@@ -36,6 +34,3 @@ int main() {
     printf("Программын хариу = %d", r1 + r2);
     return 0;
 }
-
-
-        //      my name                         //.        fucking shier
