@@ -12,14 +12,12 @@ int main() {
     if (fin == NULL || fout == NULL) {
         printf("File neeh aldaa!\n");
 
-        // Нээгдсэн файлыг хаана
         if (fin != NULL) fclose(fin);
         if (fout != NULL) fclose(fout);
 
         return 1;
     }
 
-    // Файлаас нэг нэгээр нь тоо уншина
     while (fread(&num, sizeof(int), 1, fin) == 1) {
 
         if (count == 0) {
