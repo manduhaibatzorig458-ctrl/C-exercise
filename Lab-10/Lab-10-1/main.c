@@ -1,71 +1,73 @@
-#include <stdio.h>                 // printf, scanf ашиглах сан
+#include <stdio.h>                                
 
-#define ROW 3                      // мөрийн тоо
-#define COL 3                      // баганын тоо
+#define ROW 3                                      // Матрицын мөрийн тоо
+#define COL 3                                      // Матрицын баганын тоо
 
-void matrixInput(int mat[][COL]);                                      // матриц уншина
-void matrixPrint(int mat[][COL]);                                      // матриц хэвлэнэ
-void matrixMultiply(int mat1[][COL], int mat2[][COL], int res[][COL]); // матриц үржүүлнэ
+void matrixInput(int mat[][COL]);                  // Матрицыг гараас унших функцийн прототип
+void matrixPrint(int mat[][COL]);                  // Матрицыг хэвлэх функцийн прототип
+void matrixMultiply(int mat1[][COL], int mat2[][COL], int res[][COL]);  // Матриц үржүүлэх функцийн прототип
 
 int main()
 {
-    int mat1[ROW][COL];            // 1-р матриц
-    int mat2[ROW][COL];            // 2-р матриц
-    int product[ROW][COL];         // үржвэр хадгалах матриц
+    int mat1[ROW][COL];                            // Эхний матриц
+    int mat2[ROW][COL];                            // Хоёр дахь матриц
+    int product[ROW][COL];                         // Үржвэр матриц
 
-    printf("Enter elements in first matrix of size %dx%d\n", ROW, COL);   // 1-р матрицын хэмжээг хэлж урамшуулна
-    matrixInput(mat1);             // 1-р матрицыг уншина
+    printf("Enter elements in first matrix of size %dx%d\n", ROW, COL);   // Эхний матрицын элемент оруулахыг хүснэ
+    matrixInput(mat1);                             // mat1-ийн элементүүдийг уншина
 
-    printf("Enter elements in second matrix of size %dx%d\n", ROW, COL);  // 2-р матрицын хэмжээг хэлнэ
-    matrixInput(mat2);             // 2-р матрицыг уншина
+    printf("Enter elements in second matrix of size %dx%d\n", ROW, COL);  // Хоёр дахь матрицын элемент оруулахыг хүснэ
+    matrixInput(mat2);                             // mat2-ийн элементүүдийг уншина
 
-    matrixMultiply(mat1, mat2, product);   // mat1 * mat2 -ийг product-д бичнэ
-
-    printf("Product of both matrices is : \n");   // гарчиг хэвлэнэ
-    matrixPrint(product);          // үржвэрийг хэвлэнэ
-    return 0;                      // програм амжилттай дууслаа
+    matrixMultiply(mat1, mat2, product);           // mat1 * mat2 үржвэрийг product-д хадгална
+    printf("Product of both matrices is : \n");    // Гарчиг хэвлэнэ
+    matrixPrint(product);                          // Үржвэр матрицыг хэвлэнэ
+    return 0;                                      // Программ амжилттай дууслаа
 }
 
-void matrixInput(int mat[][COL])
+void matrixInput(int mat[][COL])                   // Матрицын элементүүдийг гараас унших функц
 {
-    int row, col;                  // давталтын тоолуур
-    for (row = 0; row < ROW; row++)            // мөр бүрээр
+    int row, col;                                  // Мөр, баганын тоолуур
+
+    for (row = 0; row < ROW; row++)                // Мөр бүрээр гүйнэ
     {
-        for (col = 0; col < COL; col++)        // багана бүрээр
+        for (col = 0; col < COL; col++)            // Мөр доторх багана бүрээр гүйнэ
         {
-            scanf("%d", (*(mat + row) + col)); // &mat[row][col] -тэй адил: элементийн хаяг руу уншина
+            scanf("%d", (*(mat + row) + col));     // &mat[row][col] хаяг руу утга уншина
         }
     }
 }
 
-void matrixPrint(int mat[][COL])
+void matrixPrint(int mat[][COL])                   // Матрицыг хэвлэх функц
 {
-    int row, col;                  // давталтын тоолуур
-    for (row = 0; row < ROW; row++)            // мөр бүрээр
+    int row, col;                                  // Мөр, баганын тоолуур
+    for (row = 0; row < ROW; row++)                // Мөр бүрээр гүйнэ
     {
-        for (col = 0; col < COL; col++)        // багана бүрээр
+        for (col = 0; col < COL; col++)            // Багана бүрээр гүйнэ
         {
             printf("%d ", *(*(mat + row) + col));  // mat[row][col] утгыг хэвлэнэ
         }
-        printf("\n");              // мөр дуусахад шинэ мөр рүү орно
+        printf("\n");                              // Мөр дуусах бүрт шинэ мөрөнд шилжинэ
     }
 }
 
-void matrixMultiply(int mat1[][COL], int mat2[][COL], int res[][COL])
+void matrixMultiply(int mat1[][COL], int mat2[][COL], int res[][COL])   // Хоёр матрицыг үржүүлэх функц
 {
-    int row, col, i;               // row, col: үр дүнгийн байрлал; i: нийлбэрийн индекс
-    int sum;                       // нэг элементийн нийлбэр
+    int row, col, i;                               // row - мөр, col - багана, i - нийлбэрийн индекс
+    int sum;                                       // Нэг элементийн нийлбэр
 
-    for (row = 0; row < ROW; row++)            // үр дүнгийн мөр бүр
+    for (row = 0; row < ROW; row++)                // Үржвэрийн мөр бүрээр гүйнэ
     {
-        for (col = 0; col < COL; col++)        // үр дүнгийн багана бүр
+        for (col = 0; col < COL; col++)            // Үржвэрийн багана бүрээр гүйнэ
         {
-            sum = 0;               // нийлбэрийг тэглэнэ
-            for (i = 0; i < COL; i++)          // mat1-ийн мөр × mat2-ын багана
+            sum = 0;                               // Шинэ элемент бүрийн өмнө нийлбэрийг 0 болгоно
+
+            for (i = 0; i < COL; i++)              // mat1-ийн мөр, mat2-ийн баганын элементүүдээр гүйнэ
             {
-                sum += (*(*(mat1 + row) + i)) * (*(*(mat2 + i) + col)); // mat1[row][i] * mat2[i][col]
+                sum += (*(*(mat1 + row) + i)) * (*(*(mat2 + i) + col));  // mat1[row][i] * mat2[i][col]-ийг нийлбэрт нэмнэ
             }
-            *(*(res + row) + col) = sum;       // res[row][col] = sum
+
+            *(*(res + row) + col) = sum;           // res[row][col] нүдэнд нийлбэрийг хадгална
         }
     }
 }
