@@ -8,10 +8,10 @@ double max(double a, double b){
 }
 
 // Функц-2: 1-ээс n хүртэлх тооны нийлбэр
-int sum(int n){                     // бүхэл тоо n авч, бүхэл нийлбэр буцаана
-    int s = 0, i;                   // s - нийлбэр (эхлээд 0), i - давталтын тоолуур
-    for(i = 1; i <= n; i++){        // i нь 1-ээс n хүртэл 1-ээр нэмэгдэнэ
-        s = s + i;                  // i бүрийг s дээр нэмж хуримтлуулна
+int sum(int n){                     
+    int s = 0, i;                   
+    for(i = 1; i <= n; i++){        
+        s = s + i;                  
     }
     return s;                       
 }
@@ -26,7 +26,7 @@ int main(){
     double f1 = max(a, b);         
     int f2 = sum(n);                
 
-    printf("%.2lf", f1 + f2);       // Ф1 + Ф2-г таслалын дараа 2 оронтойгоор хэвлэнэ
+    printf("%.2lf", f1 + f2);       
 
     system("pause");                
     return 0;                       
