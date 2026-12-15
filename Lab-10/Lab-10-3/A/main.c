@@ -19,8 +19,6 @@ int main()
             count++;                // оронгийн тоог 1-ээр нэмнэ
         }
     }
-
     printf("Number of digits = %d\n", count);   // оронгийн тоог хэвлэнэ
-
     return 0;                      
 }
