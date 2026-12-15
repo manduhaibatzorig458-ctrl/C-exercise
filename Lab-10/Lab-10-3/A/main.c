@@ -1,5 +1,5 @@
-#include <stdio.h>                  // printf, fgets ашиглах сан
-#include <ctype.h>                  // isdigit функц ашиглах сан
+#include <stdio.h>                  
+#include <ctype.h>                  
 
 #define MAX_SIZE 100                // мөрийн дээд хэмжээ
 
