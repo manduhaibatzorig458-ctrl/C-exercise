@@ -1,10 +1,10 @@
-#include <stdio.h>      // scanf, printf ашиглах сан
-#include <stdlib.h>     // system("pause") ашиглах сан
+#include <stdio.h>      
+#include <stdlib.h>    
 
 // Функц-1: a, b-ийн хамгийн ихийг олно
-double max(double a, double b){     // 2 бодит тоо авч, бодит тоо буцаана
-    if(a > b) return a;             // a их бол a-г буцаана
-    else return b;                  // үгүй бол b-г буцаана
+double max(double a, double b){     
+    if(a > b) return a;             
+    else return b;                  
 }
 
 // Функц-2: 1-ээс n хүртэлх тооны нийлбэр
@@ -13,21 +13,21 @@ int sum(int n){                     // бүхэл тоо n авч, бүхэл н
     for(i = 1; i <= n; i++){        // i нь 1-ээс n хүртэл 1-ээр нэмэгдэнэ
         s = s + i;                  // i бүрийг s дээр нэмж хуримтлуулна
     }
-    return s;                       // эцсийн нийлбэрийг буцаана
+    return s;                       
 }
 
-int main(){                         // программ эндээс эхэлнэ
-    double a, b;                    // Функц-1-д зориулсан 2 бодит тоо
-    int n;                          // Функц-2-т зориулсан бүхэл тоо
+int main(){                         
+    double a, b;                    
+    int(n);
 
-    scanf("%lf%lf", &a, &b);        // a, b-г уншина
-    scanf("%d", &n);                // n-г уншина (%d = int)
+    scanf("%lf%lf", &a, &b);        
+    scanf("%d", &n);                
 
-    double f1 = max(a, b);          // max функцийг дуудаж, үр дүнг f1-д хадгална
-    int f2 = sum(n);                // sum функцийг дуудаж, үр дүнг f2-д хадгална
+    double f1 = max(a, b);         
+    int f2 = sum(n);                
 
     printf("%.2lf", f1 + f2);       // Ф1 + Ф2-г таслалын дараа 2 оронтойгоор хэвлэнэ
 
-    system("pause");                // товч дарахыг хүлээнэ
-    return 0;                       // программ амжилттай дуусна
+    system("pause");                
+    return 0;                       
 }
