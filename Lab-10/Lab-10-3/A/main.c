@@ -1,24 +1,24 @@
 #include <stdio.h>                  
 #include <ctype.h>                  
 
-#define MAX_SIZE 100                // мөрийн дээд хэмжээ
+#define MAX_SIZE 100                
 
 int main()
 {
-    char s[MAX_SIZE];               // тоог мөр хэлбэрээр хадгална
-    int i;                          // индекс
-    int count = 0;                  // оронгийн тоо, эхлээд 0
+    char s[MAX_SIZE];               
+    int i;                          
+    int count = 0;                 
 
-    printf("Enter a number: ");     // тоо оруулахыг хүснэ
-    fgets(s, MAX_SIZE, stdin);      // тоог мөр болгон уншина
+    printf("Enter a number: ");     
+    fgets(s, MAX_SIZE, stdin);      
 
-    for (i = 0; s[i] != '\0'; i++)  // мөрийн төгсгөл хүртэл давтана
+    for (i = 0; s[i] != '\0'; i++)  
     {
-        if (isdigit(s[i]))          // тэмдэгт нь цифр бол
+        if (isdigit(s[i]))         
         {
-            count++;                // оронгийн тоог 1-ээр нэмнэ
+            count++;                
         }
     }
-    printf("Number of digits = %d\n", count);   // оронгийн тоог хэвлэнэ
+    printf("Number of digits = %d\n", count);   
     return 0;                      
 }
